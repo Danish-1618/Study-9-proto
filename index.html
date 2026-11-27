@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study 9 — Making Class 9 Simple, Smart, and Stress-Free</title>
+  <meta name="description" content="Class 9 NCERT/CBSE study companion with chapter-wise notes, step-by-step NCERT solutions, timed interactive quizzes, sample papers, and a smart progress tracker." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='32' fill='white'%3ES9%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">S9</div>
+        <div class="brand-text">
+          <span class="brand-name">Study 9</span>
+          <span class="brand-tag">Class 9 NCERT / CBSE</span>
+        </div>
+        <button class="icon-btn mobile-close" id="close-sidebar-btn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-group" aria-label="Main Sections">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span>Home &amp; Overview</span>
+        </button>
+        <button class="nav-item" data-view="chapters">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span>Chapters &amp; Notes</span>
+        </button>
+        <button class="nav-item" data-view="quizzes">
+          <span class="nav-icon" aria-hidden="true">⚡</span>
+          <span>Quizzes &amp; MCQs</span>
+        </button>
+        <button class="nav-item" data-view="papers">
+          <span class="nav-icon" aria-hidden="true">📝</span>
+          <span>Important Qs &amp; Papers</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span>Smart Progress</span>
+          <span class="nav-badge" id="weak-count-badge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section-title">Subjects</div>
+      <div class="subject-nav" id="sidebar-subjects">
+        <button class="subject-pill" data-subject="maths">
+          <span class="dot dot-maths"></span>
+          <span>Mathematics</span>
+          <span class="subject-mini-progress" id="nav-prog-maths">0%</span>
+        </button>
+        <button class="subject-pill" data-subject="science">
+          <span class="dot dot-science"></span>
+          <span>Science</span>
+          <span class="subject-mini-progress" id="nav-prog-science">0%</span>
+        </button>
+        <button class="subject-pill" data-subject="sst">
+          <span class="dot dot-sst"></span>
+          <span>Social Science</span>
+          <span class="subject-mini-progress" id="nav-prog-sst">0%</span>
+        </button>
+        <button class="subject-pill" data-subject="english">
+          <span class="dot dot-english"></span>
+          <span>English</span>
+          <span class="subject-mini-progress" id="nav-prog-english">0%</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="pomodoro-card" id="pomodoro-widget">
+          <div class="pomodoro-header">
+            <span class="pomodoro-title">⏱️ Study Timer</span>
+            <span class="pomodoro-time" id="pomodoro-display">25:00</span>
+          </div>
+          <div class="pomodoro-controls">
+            <button class="btn-xs btn-primary" id="pomodoro-toggle">Start</button>
+            <button class="btn-xs btn-ghost" id="pomodoro-reset">Reset</button>
+          </div>
+        </div>
+        <button class="btn-download" id="open-download-modal">
+          <span>⬇️</span> Save Study 9 Offline
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="open-sidebar-btn" aria-label="Open navigation">☰</button>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="global-search"
+              placeholder="Search chapters, formulas, NCERT solutions, or topics... (Ctrl+K)"
+              autocomplete="off"
+              aria-label="Search Study 9"
+            />
+            <div class="search-results" id="search-results" hidden></div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="pill-btn" id="focus-mode-btn" title="Hide sidebars for distraction-free studying">
+            <span aria-hidden="true">🎯</span>
+            <span class="hide-sm">Focus Mode</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle Light / Night Study Mode">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <!-- Focus Mode Floating Exit -->
+      <button class="focus-exit-btn" id="focus-exit-btn" hidden>
+        ✕ Exit Focus Mode
+      </button>
+
+      <!-- Dynamic App Views -->
+      <main class="main-content" id="main-content">
+        <!-- View: Home / Welcome & Dashboard -->
+        <section class="view active" id="view-home" aria-labelledby="welcome-heading">
+          <div class="hero-card" id="hero-banner">
+            <div class="hero-content">
+              <div class="hero-badge">✨ Class 9 NCERT &amp; CBSE Companion</div>
+              <h1 id="welcome-heading">Welcome to Study 9 – Making Class 9 Simple, Smart, and Stress-Free.</h1>
+              <p class="hero-lead">
+                Class 9 lays the foundation for board exams and competitive tests ahead. Understand concepts clearly rather than memorising them — with chapter-wise notes, step-by-step NCERT solutions, timed quizzes, sample papers, and smart progress tracking in one distraction-free workspace.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto-view="chapters">Start Studying Chapters →</button>
+                <button class="btn btn-secondary" data-goto-view="quizzes">Take a Timed Quiz ⚡</button>
+                <button class="btn btn-ghost" id="learn-more-toggle">Why Study 9?</button>
+              </div>
+            </div>
+            <div class="hero-stats-panel">
+              <div class="stat-tile">
+                <span class="stat-label">Chapters Done</span>
+                <span class="stat-value" id="hero-chapters-done">0 / 0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Quiz Accuracy</span>
+                <span class="stat-value" id="hero-quiz-accuracy">—</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Weak Topics</span>
+                <span class="stat-value" id="hero-weak-topics">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Bookmarked</span>
+                <span class="stat-value" id="hero-bookmarks">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible "What You Get & Why Students Love Study 9" -->
+          <div class="about-grid" id="about-study9" hidden>
+            <div class="about-card">
+              <h3>📖 Chapter-Wise Notes</h3>
+              <p>Easy-to-read, structured summaries for Maths, Science, Social Science, and English, aligned with the latest NCERT/CBSE syllabus.</p>
+            </div>
+            <div class="about-card">
+              <h3>🧩 Step-by-Step NCERT Solutions</h3>
+              <p>Clear, accurate answers to textbook exercises with progressive hints and steps so you never stay stuck on a question.</p>
+            </div>
+            <div class="about-card">
+              <h3>⚡ Interactive Quizzes &amp; MCQs</h3>
+              <p>Test your understanding after every chapter with timed quizzes, instant scores, and detailed explanations.</p>
+            </div>
+            <div class="about-card">
+              <h3>📝 Important Qs &amp; Sample Papers</h3>
+              <p>Practice with curated exam-focused questions and previous years' CBSE patterns to build confidence before exams.</p>
+            </div>
+            <div class="about-card">
+              <h3>📊 Smart Progress Tracker</h3>
+              <p>Keep track of completed chapters, quiz accuracy, and weak areas that need extra revision automatically.</p>
+            </div>
+            <div class="about-card">
+              <h3>🎯 Clean, Distraction-Free Interface</h3>
+              <p>Fast, lightweight, and easy to navigate with Night Mode and Focus Mode so you can focus purely on studying.</p>
+            </div>
+          </div>
+
+          <!-- Weak Areas Alert Banner (appears when smart tracker detects low accuracy or pending revisions) -->
+          <div class="revision-nudge" id="revision-nudge" hidden>
+            <div class="nudge-left">
+              <span class="nudge-icon">💡</span>
+              <div>
+                <strong>Recommended Revision:</strong>
+                <span id="revision-nudge-text"></span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-warning" id="revision-nudge-btn">Revise Now</button>
+          </div>
+
+          <!-- Subject Cards -->
+          <div class="section-header">
+            <h2>Explore Subjects</h2>
+            <span class="section-sub">Pick a subject to jump into bite-sized NCERT notes, solutions, and quizzes</span>
+          </div>
+          <div class="subjects-grid" id="home-subjects-grid"></div>
+
+          <!-- Quick Resume / Bookmarks -->
+          <div class="two-col-home">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>📌 Continue / Recommended Chapters</h3>
+              </div>
+              <div class="quick-list" id="recommended-chapters-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>⭐ Saved Bookmarks</h3>
+              </div>
+              <div class="quick-list" id="bookmarked-chapters-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Chapters & Study Workspace -->
+        <section class="view" id="view-chapters" aria-label="Chapters and Notes">
+          <div class="subject-tabs" id="chapter-subject-tabs" role="tablist">
+            <button class="tab-pill active" data-subject="maths">Mathematics</button>
+            <button class="tab-pill" data-subject="science">Science</button>
+            <button class="tab-pill" data-subject="sst">Social Science</button>
+            <button class="tab-pill" data-subject="english">English</button>
+          </div>
+
+          <div class="workspace-split">
+            <!-- Chapter List Column -->
+            <div class="chapter-list-panel">
+              <div class="chapter-list-header">
+                <h2 id="active-subject-title">Mathematics</h2>
+                <span class="chapter-count" id="active-subject-count"></span>
+              </div>
+              <div class="chapter-items" id="chapter-items"></div>
+            </div>
+
+            <!-- Chapter Detail Reader -->
+            <div class="chapter-reader" id="chapter-reader">
+              <div class="reader-header">
+                <div>
+                  <div class="reader-meta" id="reader-meta"></div>
+                  <h2 id="reader-title">Select a Chapter</h2>
+                </div>
+                <div class="reader-actions">
+                  <button class="btn btn-sm btn-ghost" id="bookmark-chapter-btn" title="Bookmark chapter">☆ Bookmark</button>
+                  <button class="btn btn-sm btn-ghost" id="print-chapter-btn" title="Print or Save as PDF">🖨️ Print Notes</button>
+                  <button class="btn btn-sm btn-success-outline" id="complete-chapter-btn">✓ Mark Completed</button>
+                </div>
+              </div>
+
+              <!-- Sub-tabs inside chapter -->
+              <div class="reader-tabs" role="tablist">
+                <button class="reader-tab active" data-tab="notes">📖 Chapter Notes</button>
+                <button class="reader-tab" data-tab="solutions">🧩 NCERT Solutions</button>
+                <button class="reader-tab" data-tab="chapter-quiz">⚡ Chapter Quiz</button>
+                <button class="reader-tab" data-tab="important-qs">🎯 Important Questions</button>
+              </div>
+
+              <div class="reader-body" id="reader-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Interactive Quizzes & MCQs -->
+        <section class="view" id="view-quizzes" aria-label="Interactive Quizzes">
+          <div class="section-header">
+            <div>
+              <h2>Interactive Timed Quizzes &amp; MCQs</h2>
+              <p class="section-sub">Test your understanding with timed quizzes, instant scores, and step-by-step explanations.</p>
+            </div>
+          </div>
+
+          <div id="quiz-lobby">
+            <div class="quiz-filters">
+              <button class="tab-pill active" data-quiz-filter="all">All Subjects</button>
+              <button class="tab-pill" data-quiz-filter="maths">Mathematics</button>
+              <button class="tab-pill" data-quiz-filter="science">Science</button>
+              <button class="tab-pill" data-quiz-filter="sst">Social Science</button>
+              <button class="tab-pill" data-quiz-filter="english">English</button>
+            </div>
+
+            <div class="mixed-mock-banner">
+              <div>
+                <h3>🏆 Class 9 All-Subject Challenge</h3>
+                <p>12 mixed NCERT questions across Maths, Science, SST &amp; English • 10 Minutes • Instant Detailed Review</p>
+              </div>
+              <button class="btn btn-primary" id="start-mixed-quiz-btn">Start Mixed Challenge →</button>
+            </div>
+
+            <div class="quiz-cards-grid" id="quiz-cards-grid"></div>
+          </div>
+
+          <!-- Active Quiz Runner -->
+          <div class="quiz-runner" id="quiz-runner" hidden>
+            <div class="quiz-runner-header">
+              <div>
+                <span class="quiz-badge" id="quiz-subject-badge">Subject</span>
+                <h2 id="quiz-active-title">Quiz Title</h2>
+              </div>
+              <div class="quiz-timer-box">
+                <span class="timer-label">Time Left</span>
+                <span class="timer-value" id="quiz-timer">05:00</span>
+                <button class="btn-xs btn-ghost" id="quiz-quit-btn">Exit Quiz</button>
+              </div>
+            </div>
+
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+
+            <div class="quiz-question-pills" id="quiz-question-pills"></div>
+
+            <div class="quiz-card" id="quiz-question-container"></div>
+
+            <div class="quiz-footer-nav">
+              <button class="btn btn-ghost" id="quiz-prev-btn">← Previous</button>
+              <div class="quiz-footer-right">
+                <button class="btn btn-secondary" id="quiz-next-btn">Next →</button>
+                <button class="btn btn-primary" id="quiz-submit-btn">Submit Quiz ✓</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Results & Explanations -->
+          <div class="quiz-results" id="quiz-results" hidden></div>
+        </section>
+
+        <!-- View: Important Questions & Sample Papers -->
+        <section class="view" id="view-papers" aria-label="Important Questions and Sample Papers">
+          <div class="section-header">
+            <div>
+              <h2>Important Questions &amp; CBSE Sample Papers</h2>
+              <p class="section-sub">Exam-focused curated questions (1M, 2M, 3M, 4M Case-Based, 5M) and previous years' pattern papers.</p>
+            </div>
+            <div class="paper-filter-group">
+              <select id="paper-subject-filter" class="select-input" aria-label="Filter by subject">
+                <option value="all">All Subjects</option>
+                <option value="maths">Mathematics</option>
+                <option value="science">Science</option>
+                <option value="sst">Social Science</option>
+                <option value="english">English</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="papers-tabs">
+            <button class="tab-pill active" data-paper-mode="sample-papers">📄 Sample Question Papers</button>
+            <button class="tab-pill" data-paper-mode="important-bank">🎯 Exam Important Question Bank</button>
+          </div>
+
+          <div id="papers-container"></div>
+        </section>
+
+        <!-- View: Smart Progress Tracker -->
+        <section class="view" id="view-progress" aria-label="Smart Progress Tracker">
+          <div class="section-header">
+            <div>
+              <h2>Smart Progress Tracker</h2>
+              <p class="section-sub">Track completed chapters, quiz accuracy, and weak areas that need extra revision.</p>
+            </div>
+            <div class="progress-actions">
+              <button class="btn btn-sm btn-secondary" id="export-progress-btn">Export Progress</button>
+              <button class="btn btn-sm btn-danger-outline" id="reset-progress-btn">Reset Data</button>
+            </div>
+          </div>
+
+          <div class="progress-kpi-grid" id="progress-kpi-grid"></div>
+
+          <div class="two-col-progress">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>📚 Subject-Wise Mastery</h3>
+              </div>
+              <div id="subject-mastery-bars"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>⚠️ Weak Areas &amp; Revision Queue</h3>
+              </div>
+              <p class="panel-hint">Chapters with quiz accuracy below 75% or pending practice appear here automatically.</p>
+              <div id="weak-areas-list"></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 1.25rem;">
+            <div class="panel-header">
+              <h3>🕒 Recent Quiz Attempts</h3>
+            </div>
+            <div id="quiz-history-table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Download / Offline Modal -->
+  <div class="modal-backdrop" id="download-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="download-modal-title">
+      <div class="modal-header">
+        <h3 id="download-modal-title">Save &amp; Use Study 9 Offline</h3>
+        <button class="icon-btn" id="close-download-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Take the stress out of Class 9 preparation anywhere — save your study progress or export a printable revision pack.</p>
+        <div class="download-options">
+          <button class="download-option-btn" id="export-notes-html-btn">
+            <span class="dl-icon">📄</span>
+            <div>
+              <strong>Download Full Revision Pack (.html)</strong>
+              <small>All Class 9 NCERT notes &amp; formulas in one standalone offline file</small>
+            </div>
+          </button>
+          <button class="download-option-btn" id="export-progress-modal-btn">
+            <span class="dl-icon">💾</span>
+            <div>
+              <strong>Backup Study Progress (.json)</strong>
+              <small>Save completed chapters, quiz history &amp; bookmarks</small>
+            </div>
+          </button>
+          <label class="download-option-btn import-label">
+            <span class="dl-icon">📂</span>
+            <div>
+              <strong>Restore Study Progress (.json)</strong>
+              <small>Load a previously saved Study 9 backup file</small>
+            </div>
+            <input type="file" id="import-progress-input" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
